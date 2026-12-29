@@ -1,38 +1,71 @@
 # TSI PV Studio
 
 **Fotowoltaika, magazyn energii i koszty instalacji w jednym lokalnym panelu.**  
-Wydanie 0.1 · 13 listopada 2026 · Windows x64
+Wydanie **0.5** · 30 grudnia 2026 · Windows x64
 
-TSI PV Studio pomaga właścicielom instalacji i instalatorom porównać warianty pracy instalacji na godzinowym profilu produkcji i zużycia. Sprawdzisz, ile energii zużywa dom, ile przejmuje magazyn i ile trzeba pobrać z sieci. Wyniki możesz przejrzeć na schemacie, wykresach i w tabelach.
+TSI PV Studio to lokalny panel do pracy z fotowoltaiką, magazynem energii, symulacją i analizą danych instalacji. Program uruchamia lokalny serwer i udostępnia interfejs w przeglądarce.
 
-## Co oferuje pełna wersja
+## Pobierz wydanie 0.5
 
-| Panel | Zastosowanie |
+**[Pobierz pełne archiwum TSI-PV-Studio-0.5.zip](https://github.com/jbackk-lang/TSI-PV-Studio/releases/download/tsi-pv-studio-0.5/TSI-PV-Studio-0.5.zip)**
+
+[Strona wydania i suma kontrolna](https://github.com/jbackk-lang/TSI-PV-Studio/releases/tag/tsi-pv-studio-0.5)
+
+| Informacja | Wartość |
 |---|---|
-| **Przegląd** | Interaktywny schemat paneli PV, falownika, magazynu, licznika i sieci. Strzałki pokazują przepływ w wybranej godzinie, a dymki prowadzą do odczytów i analiz. |
-| **Magazyn i sterowanie** | Symulacja autokonsumpcji z ustawieniem pojemności, mocy, sprawności, rezerwy i limitu oddawania energii do sieci. |
-| **Licznik i czujniki** | Rejestr urządzeń, ręczny odczyt Modbus TCP i RTU, historia próbek oraz porównanie poboru z symulacją z eksportem CSV. |
-| **Analizy** | Porównanie przekrojów przewodów według spadku napięcia i strat, model temperatury przewodu oraz scenariusze pracy akumulatora. |
-| **Bilans** | Koszt zakupu energii, dystrybucja, opłaty stałe, wartość eksportu, inwestycja, serwis i szacowany wynik po wydatkach. |
-| **Asystent TSI i Pomoc** | Odpowiedzi na wybrane pytania o symulację i ostatni odczyt, raport produkcji i użytkowania, rejestr awarii oraz instrukcja konfiguracji sprzętu. |
+| Wydanie | 0.5 |
+| Archiwum | `TSI-PV-Studio-0.5.zip` |
+| Rozmiar | 75 345 bajtów (ok. 73,57 KiB) |
+| SHA-256 | `4BE2E77190237585259511A6DF429DDCD08D3F1F12AE9B97ADCDAF080B1BF6D5` |
 
-Bilans jest szacunkiem według podanych stawek. Modbus sprawdzono z symulatorami. Bluetooth LE pozwala zapisać konfigurację urządzenia. Asystent korzysta z reguł i danych panelu. Funkcje sterowania działają w symulatorze.
+Przed użyciem można sprawdzić integralność archiwum. Plik `TSI-PV-Studio-0.5-SHA256.txt` jest dostępny jako osobny zasób wydania.
 
-## Demo i pełne wydanie
+## Zawartość paczki 0.5
 
-| Wydanie | Rozmiar | Uruchomienie |
-|---|---:|---|
-| **Demo** | ok. 1,6 KB | Zapisz plik `START.html` i otwórz w przeglądarce. Porównasz bilans dwóch przykładowych godzin dla różnych parametrów magazynu. |
-| **Pełne 0.1** | ok. 126 KB plików aplikacji przed dodaniem tej dokumentacji | Rozpakuj cały folder wydania, zainstaluj wymagania i uruchom `START.bat`. Pełna paczka jest w lokalnym zestawie wydania. |
+Archiwum zawiera 24 pliki:
 
-[Pobierz demo](https://raw.githubusercontent.com/jbackk-lang/TSI-PV-Studio/main/demo/START.html)
+- pliki startowe i aplikacji: `index.html`, `START.bat`, `server.py`, `storage.py`, `simulation.py`;
+- instrukcję i listę zależności: `INSTRUKCJA.txt`, `requirements.txt`;
+- moduły interfejsu w katalogu `panels/`, m.in. rejestr magazynu, urządzenia, liczniki, czujniki, nadwyżki i warianty;
+- moduły integracji i analiz w katalogu `integrations/`, m.in. kondycja baterii, analiza przewodów, model PV–bateria i moduły predykcji/fuzji;
+- osobne pliki informacji licencyjnych integracji: `LICENSE-Battery-Predict.txt`, `LICENSE-Grid-Monitor.txt`, `LICENSE-Solar-PV.txt`.
 
-## Wymagania i uruchomienie
+Paczka 0.5 nie zawiera katalogu `demo/`; demo przeglądarkowe jest dostępne osobno w repozytorium.
 
-**Szacowane minimum** to Windows x64, procesor dwurdzeniowy, 4 GB RAM łącznie z systemem oraz 1 GB wolnego miejsca na Pythona 3.12 x64 i biblioteki. Obliczenia działają na CPU. Testy obliczeń wykonano na Intel Core i5-3470T. Minimalnego zużycia RAM jeszcze nie zmierzono.
+## Wymagania
 
-1. W folderze pełnego wydania wykonaj `py -3.12 -m pip install -r requirements.txt`.
-2. Uruchom `START.bat` lub wpisz `py -3.12 -B server.py`.
-3. Otwórz [lokalny panel](http://127.0.0.1:8767/). Serwer zamkniesz skrótem Ctrl+C w jego oknie.
+- Windows x64;
+- Python dostępny przez polecenie `py` lub `python` (instrukcja dołączona do paczki wskazuje Python 3.12);
+- pakiety z `requirements.txt`: NumPy (`numpy`) i pySerial (`pyserial`);
+- adapter RS-485 zgodny z urządzeniem, jeśli używany jest fizyczny odczyt szeregowy.
 
-Python i biblioteki instaluje się osobno. Do analiz potrzebny jest NumPy, a do odczytu RS‑485 biblioteka pySerial i adapter zgodny z urządzeniem.
+Do symulacji i obliczeń nie jest wymagany GPU. Parametry minimalnego zużycia pamięci nie zostały zmierzone — nie traktuj szacunków sprzętowych z wcześniejszego wydania jako potwierdzonych wymagań 0.5.
+
+## Uruchomienie
+
+1. Pobierz ZIP z sekcji wydania i rozpakuj **całą** zawartość do jednego folderu.
+2. Otwórz PowerShell w tym folderze.
+3. Zainstaluj zależności:
+
+   ```powershell
+   py -3.12 -m pip install -r requirements.txt
+   ```
+
+   Jeśli polecenie `py -3.12` nie jest dostępne, sprawdź instalację Pythona i użyj odpowiedniego polecenia `python -m pip`.
+4. Uruchom `START.bat`. Skrypt próbuje uruchomić `py -3 -B server.py --open-browser`, a jeśli launcher `py` nie jest dostępny — `python -B server.py --open-browser`.
+5. Aby zatrzymać serwer, użyj `Ctrl+C` w oknie konsoli.
+
+Można też uruchomić serwer ręcznie:
+
+```powershell
+py -3 -B server.py --open-browser
+```
+
+## Demo
+
+[Pobierz demo przeglądarkowe](https://raw.githubusercontent.com/jbackk-lang/TSI-PV-Studio/main/demo/START.html).
+
+## Ważna uwaga o dokumentacji wewnątrz ZIP
+
+Podczas kontroli paczki 0.5 stwierdzono, że dołączone pliki `README.md` i `INSTRUKCJA.txt` nadal zawierają oznaczenie **0.1**. Niniejszy README repozytorium opisuje wydanie 0.5, ale nie zmienia zawartości już opublikowanego ZIP-a. W kolejnym poprawionym archiwum należy zsynchronizować te dwa pliki z wersją 0.5.
+
